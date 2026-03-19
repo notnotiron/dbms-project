@@ -1,0 +1,124 @@
+You are a senior frontend engineer building a production-level travel platform UI.
+
+I have a database system with the following entities:
+
+Core Entities:
+
+* User (user_id, name, email, password, role, created_at)
+* Destination (destination_id, name, description, location, best_season)
+
+Destination-related entities (1-to-many):
+
+* Attraction (attraction_id, name, description, type, destination_id)
+* Sightseeing (site_id, name, description, timings, entry_fee, destination_id)
+* Restaurant (restaurant_id, name, cuisine_type, avg_cost, rating, destination_id)
+* Wildlife (wildlife_id, name, sanctuary_name, best_time, destination_id)
+* Accommodation (accommodation_id, name, type, price_per_night, rating, destination_id)
+* Healthcare (healthcare_id, hospital_name, contact, emergency_available, destination_id)
+* Festival (festival_id, name, season, start_date, end_date, description)
+
+Other systems:
+
+* Trip Plan (package_id, destination_id, guide_id, duration, price, description)
+* Booking (booking_id, booking_date, number_of_people, status)
+* Review (review_id, user_id, destination_id, rating, comment, review_date)
+
+Relationships:
+
+* A destination has many attractions, restaurants, wildlife, etc.
+* A user can make bookings and write reviews
+* A trip plan belongs to a destination
+* Booking is linked to trip plans and users
+* Reviews are written by users about destinations
+
+Build a modern frontend using:
+
+Tech Stack:
+
+* React (functional components)
+* Tailwind CSS
+* React Router
+* Axios (for API calls)
+* Optional: Framer Motion for animations
+
+Pages Required:
+
+1. Landing Page
+
+* Hero section (travel themed)
+* Featured destinations
+* Search bar (location, season)
+
+2. Authentication
+
+* Login / Signup pages
+
+3. Dashboard (User)
+
+* My bookings
+* My reviews
+* Recommended destinations
+
+4. Destination Page (IMPORTANT)
+
+* Show:
+
+  * Overview (name, description, best season)
+  * Attractions (cards)
+  * Sightseeing
+  * Restaurants
+  * Wildlife
+  * Accommodation
+  * Healthcare
+  * Festivals
+* Tabs or sections for each category
+
+5. Trip Plans Page
+
+* List of packages
+* Filters (price, duration)
+
+6. Booking Page
+
+* Select package
+* Enter number of people
+* Confirm booking
+
+7. Review System
+
+* Add review form
+* Display reviews with ratings
+
+8. Admin Panel (if role = admin)
+
+* Manage destinations
+* Add/edit/delete all entities
+
+Components to Build:
+
+* Navbar
+* Sidebar
+* Cards (destination, restaurant, etc.)
+* Tables
+* Forms
+* Modals
+
+UI Design Style:
+
+* Clean SaaS design
+* Travel-inspired visuals
+* Soft shadows, rounded corners
+* Card-based layout
+* Mobile responsive
+
+Output:
+
+* Folder structure
+* Component hierarchy
+* Sample code for:
+
+  * Destination page
+  * Booking flow
+  * Review system
+
+Focus on scalable architecture and reusable components.
