@@ -49,11 +49,9 @@ export default function SignupPage() {
     setLoading(true);
 
     try {
-      const response = await fetch("/signup", {
+      const response = await fetch("/api/signup", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: form.name,
           email: form.email,
@@ -64,12 +62,13 @@ export default function SignupPage() {
       const data = await response.json();
 
       if (data.success) {
+        login(data.user);
         navigate("/dashboard");
       } else {
-        setError("Signup failed");
+        setError(data.error || "Signup failed. Please try again.");
       }
     } catch (err) {
-      setError("Server connection failed");
+      setError("Cannot connect to server. Please try again.");
     } finally {
       setLoading(false);
     }
