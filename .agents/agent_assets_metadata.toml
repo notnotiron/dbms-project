@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "LnybO919DlEssxRuWWjJG"
+uri = "file://DOCUMENTATION.md"
+type = "text"
+title = "SikkimTrails — System Documentation"
