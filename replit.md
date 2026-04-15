@@ -1,130 +1,108 @@
 # SikkimTrails – Tourism Management System
 
 ## Project Overview
-A full-stack Tourism Management System for Sikkim with a production-ready React frontend and PostgreSQL database. Features destination discovery, tour package booking, reviews, user dashboard, and admin panel.
+A full-stack Tourism Management System for Sikkim with a production-ready React frontend, Express backend, and normalized PostgreSQL database. Features destination discovery, tour package booking, reviews, user dashboard, and admin panel — all fully dynamic with real database data.
 
 ## Tech Stack
 
 ### Frontend
 - **React** (functional components + hooks)
 - **Vite** (dev server on port 5000)
-- **Tailwind CSS v3** (utility-first styling)
+- **Tailwind CSS v3** (utility-first styling — must stay on v3, v4 incompatible)
 - **React Router v7** (client-side routing)
 - **Framer Motion** (animations)
 - **Lucide React** (icon library)
-- **Axios** (API service layer — ready for real backend)
 
-### Backend / Database
-- **PostgreSQL** (Replit's built-in DB via `pg` package)
-- Database setup script: `setup-database.js`
+### Backend
+- **Express.js** (API server on port 3001)
+- **PostgreSQL** (Replit's built-in DB, accessed via `pg` + `DATABASE_URL`)
+- Vite proxies `/api/*` → `localhost:3001`
 
 ## Folder Structure
 
 ```
 src/
-├── components/
-│   ├── common/         # Navbar, Footer, Modal, LoadingSpinner
-│   ├── cards/          # DestinationCard, PackageCard, ReviewCard
-│   ├── forms/          # (extensible slot)
-│   └── admin/          # (extensible slot)
-├── pages/
-│   ├── LandingPage.jsx       # Hero, featured destinations, packages
-│   ├── LoginPage.jsx         # Login with demo buttons
-│   ├── SignupPage.jsx        # Registration with validation
-│   ├── DashboardPage.jsx     # User bookings, reviews, recommendations
-│   ├── DestinationPage.jsx   # 10-tab detail view
-│   ├── TripPlansPage.jsx     # Searchable destination/package listing
-│   ├── BookingPage.jsx       # 3-step booking flow
-│   ├── ReviewPage.jsx        # Write + view reviews
-│   └── AdminPanel.jsx        # Admin CRUD interface
-├── contexts/
-│   └── AuthContext.jsx       # JWT-style auth (localStorage)
+├── config/
+│   └── images.js           # Developer-updatable image config (maps by ID)
 ├── services/
-│   └── api.js               # Service layer (mock data, swap for real API)
-├── data/
-│   └── mockData.js          # 8 destinations, 15 attractions, packages etc.
-└── index.css                # Tailwind + custom component classes
+│   └── api.js              # API service layer (destinationService, packageService, etc.)
+├── contexts/
+│   └── AuthContext.jsx     # Auth state (user object, login/logout)
+├── components/
+│   ├── common/             # Navbar, Footer, Modal, LoadingSpinner, PageLoader
+│   └── cards/              # DestinationCard, PackageCard, ReviewCard
+└── pages/
+    ├── LandingPage.jsx     # Hero with rotating images, real destination/package data
+    ├── TripPlansPage.jsx   # Shared for /destinations and /packages with filters
+    ├── DestinationPage.jsx # Detail with tabs: Overview, Attractions, Stay, Healthcare, Packages, Reviews
+    ├── BookingPage.jsx     # 3-step booking flow → writes to DB
+    ├── DashboardPage.jsx   # User bookings + reviews from DB
+    ├── ReviewPage.jsx      # Write + view reviews for a destination
+    ├── LoginPage.jsx       # Real DB auth
+    ├── SignupPage.jsx       # Creates real DB user
+    └── AdminPanel.jsx      # Admin view
+server.js                    # Express API (all routes)
 ```
 
-## Pages & Routes
+## Database Schema (8 tables)
 
-| Route | Page | Auth |
-|-------|------|------|
-| `/` | Landing Page | Public |
-| `/login` | Login | Public |
-| `/signup` | Signup | Public |
-| `/destinations` | Destination Listing | Public |
-| `/destinations/:id` | Destination Detail | Public |
-| `/packages` | Tour Packages | Public |
-| `/dashboard` | User Dashboard | User required |
-| `/booking/:packageId` | Booking Flow | User required |
-| `/reviews/:destinationId` | Write/View Reviews | User required |
-| `/admin` | Admin Panel | Admin role required |
+| Table | Key Columns |
+|---|---|
+| `users` | user_id, name, email, password, role |
+| `destination` | destination_id, name, district, description, best_season |
+| `attraction` | attraction_id, destination_id, name, type, entry_fee |
+| `accommodation` | accommodation_id, destination_id, name, type, price_per_night, rating |
+| `healthcare` | healthcare_id, destination_id, name, type, contact_number |
+| `tour_package` | package_id, destination_id, name, duration_days, price, description |
+| `booking` | booking_id, user_id, package_id, booking_date, number_of_people, total_price, status |
+| `review` | review_id, user_id, destination_id, rating, comment, review_date |
 
-## Demo Credentials
+## API Routes
 
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | admin@example.com | admin123 |
-| User | priya@example.com | pass123 |
+| Method | Path | Description |
+|---|---|---|
+| POST | `/api/login` | Authenticate user |
+| POST | `/api/signup` | Create new user |
+| GET | `/api/destinations` | List all destinations (search/district/season filters) |
+| GET | `/api/destinations/:id` | Full destination detail with attractions, accommodations, healthcare, packages, reviews |
+| GET | `/api/packages` | List all packages with destination info (price/days/search filters) |
+| GET | `/api/packages/:id` | Single package with destination |
+| POST | `/api/bookings` | Create booking (writes to DB) |
+| GET | `/api/bookings/user/:userId` | User's bookings with package/destination names |
+| PUT | `/api/bookings/:id/cancel` | Cancel a booking |
+| GET | `/api/reviews/destination/:id` | Reviews for a destination with user names |
+| GET | `/api/reviews/user/:userId` | User's reviews with destination names |
+| POST | `/api/reviews` | Submit a new review |
 
-## Database Schema (PostgreSQL)
+## Image Configuration
 
-8 tables: `users`, `destination`, `attraction`, `accommodation`, `healthcare`, `tour_package`, `booking`, `review`
+`src/config/images.js` — developer-updatable image maps:
+- `DESTINATION_IMAGES[destination_id]` — map destination IDs to image URLs
+- `PACKAGE_IMAGES[package_id]` — null falls back to destination image
+- `HERO_IMAGES` — array of landing page hero images
+- `getDestinationImage(id)` and `getPackageImage(id, destId)` helpers
 
-Run `node setup-database.js` to initialize the schema and seed data.
+Replace any Unsplash URL with a local path (e.g., `/images/gangtok.jpg`) or CDN URL.
 
-## Features
+## Running Locally
 
-### Landing Page
-- Auto-rotating hero background images (5s interval)
-- Season and location search
-- Featured destination cards
-- Why Us section
-- Featured packages section
-- CTA section
+1. Start Backend: `node server.js` (port 3001)
+2. Start Frontend: `npm run dev` (port 5000)
 
-### Destination Page
-- Full-screen hero with overlay
-- Sticky tab navigation (10 tabs):
-  Overview / Attractions / Sightseeing / Restaurants / Wildlife / Accommodation / Healthcare / Festivals / Packages / Reviews
-- Only shows tabs with data
+Both workflows must run simultaneously.
 
-### Booking Flow (3 Steps)
-1. Package overview + inclusions
-2. Traveller count, date picker, contact
-3. Summary + confirmation
+## Demo Accounts
 
-### Admin Panel
-- Left sidebar navigation (desktop)
-- Horizontal tab strip (mobile)
-- Overview dashboard with stats
-- CRUD tables for: Destinations, Packages, Bookings, Users, Reviews
-- Add/Edit modals with forms
-- Delete confirmation modal
+- Admin: `admin@sikkimtrails.com` / `admin123`
+- User: `demo@sikkimtrails.com` / `demo123`
 
-## Development
+These users must exist in the `users` table in the database.
 
-```bash
-npm run dev      # Start Vite dev server on port 5000
-npm run build    # Build for production
-```
+## Seed Data Summary
 
-## Workflows
-
-- **Start application** – `npm run dev` (webview, port 5000) — main frontend
-- **Setup Tourism Database** – `node setup-database.js` (one-time DB init)
-
-## Connecting to a Real Backend
-
-The `src/services/api.js` file uses mock data with simulated delays. To connect a real backend:
-1. Replace service functions with `axios` calls to your API
-2. Update `AuthContext` to use JWT tokens instead of localStorage user objects
-3. Set `VITE_API_URL` environment variable
-
-## Notes
-- Tailwind CSS v3 (downgraded from v4 for config-file compatibility)
-- Mobile responsive throughout
-- All animations use Framer Motion
-- Protected routes redirect to `/login` when unauthenticated
-- Admin route redirects non-admin users to homepage
+- 8 destinations (Gangtok, Namchi, Ravangla, Pelling, Yuksom, North Sikkim, Zuluk, Singtam)
+- 15 attractions
+- 10 accommodations
+- 7 tour packages
+- 6 healthcare facilities
+- 8+ users

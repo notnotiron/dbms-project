@@ -18,9 +18,9 @@ export default function LoginPage() {
     setError('')
     setLoading(true)
     try {
-      const user = await authService.login(form.email, form.password)
-      login(user)
-      navigate(user.role === 'admin' ? '/admin' : '/dashboard')
+      const data = await authService.login(form.email, form.password)
+      login(data.user)
+      navigate(data.user.role === 'admin' ? '/admin' : '/dashboard')
     } catch (err) {
       setError(err.message || 'Login failed. Please try again.')
     } finally {
@@ -29,17 +29,17 @@ export default function LoginPage() {
   }
 
   const demoLogin = async (role) => {
+    const creds = role === 'admin'
+      ? { email: 'admin@sikkimtrails.com', password: 'admin123' }
+      : { email: 'demo@sikkimtrails.com', password: 'demo123' }
     setLoading(true)
     setError('')
-    const creds = role === 'admin'
-      ? { email: 'admin@example.com', password: 'admin123' }
-      : { email: 'priya@example.com', password: 'pass123' }
     try {
-      const user = await authService.login(creds.email, creds.password)
-      login(user)
-      navigate(user.role === 'admin' ? '/admin' : '/dashboard')
-    } catch (err) {
-      setError(err.message)
+      const data = await authService.login(creds.email, creds.password)
+      login(data.user)
+      navigate(data.user.role === 'admin' ? '/admin' : '/dashboard')
+    } catch {
+      setError('Demo account not found. Please sign up first.')
     } finally {
       setLoading(false)
     }
@@ -67,16 +67,11 @@ export default function LoginPage() {
       </div>
 
       <div className="flex-1 flex items-center justify-center p-8 bg-white pt-24">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md"
-        >
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
           <div className="flex items-center gap-2 mb-8 lg:hidden">
             <Mountain className="w-7 h-7 text-primary-600" />
             <span className="font-bold text-xl text-primary-600">SikkimTrails</span>
           </div>
-
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome back</h1>
             <p className="text-gray-500">Sign in to your account to continue</p>
@@ -84,8 +79,7 @@ export default function LoginPage() {
 
           {error && (
             <div className="flex items-center gap-2 p-3 rounded-lg bg-red-50 border border-red-100 text-red-700 text-sm mb-6">
-              <AlertCircle className="w-4 h-4 flex-shrink-0" />
-              {error}
+              <AlertCircle className="w-4 h-4 flex-shrink-0" />{error}
             </div>
           )}
 
@@ -95,8 +89,7 @@ export default function LoginPage() {
               <div className="relative">
                 <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
-                  type="email"
-                  required
+                  type="email" required
                   value={form.email}
                   onChange={e => setForm(p => ({ ...p, email: e.target.value }))}
                   className="input-field pl-9"
@@ -109,27 +102,18 @@ export default function LoginPage() {
               <div className="relative">
                 <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
+                  type={showPassword ? 'text' : 'password'} required
                   value={form.password}
                   onChange={e => setForm(p => ({ ...p, password: e.target.value }))}
                   className="input-field pl-9 pr-10"
                   placeholder="••••••••"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                >
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-primary w-full py-3 text-base disabled:opacity-60"
-            >
+            <button type="submit" disabled={loading} className="btn-primary w-full py-3 text-base disabled:opacity-60">
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
@@ -140,20 +124,14 @@ export default function LoginPage() {
               <div className="relative flex justify-center text-xs text-gray-400 bg-white px-2">Or try a demo</div>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <button onClick={() => demoLogin('user')} className="btn-secondary py-2.5 text-sm">
-                Demo User
-              </button>
-              <button onClick={() => demoLogin('admin')} className="btn-secondary py-2.5 text-sm">
-                Demo Admin
-              </button>
+              <button onClick={() => demoLogin('user')} disabled={loading} className="btn-secondary py-2.5 text-sm disabled:opacity-60">Demo User</button>
+              <button onClick={() => demoLogin('admin')} disabled={loading} className="btn-secondary py-2.5 text-sm disabled:opacity-60">Demo Admin</button>
             </div>
           </div>
 
           <p className="mt-6 text-center text-sm text-gray-500">
             Don't have an account?{' '}
-            <Link to="/signup" className="text-primary-600 font-semibold hover:text-primary-700">
-              Create one
-            </Link>
+            <Link to="/signup" className="text-primary-600 font-semibold hover:text-primary-700">Create one</Link>
           </p>
         </motion.div>
       </div>

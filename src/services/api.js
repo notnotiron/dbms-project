@@ -1,148 +1,95 @@
-import axios from 'axios'
-import {
-  destinations, attractions, accommodations, restaurants,
-  healthcare, wildlife, festivals, sightseeing, tourPackages,
-  reviews, users, bookings,
-} from '../data/mockData'
+// =============================================================
+//  API SERVICE — all calls go to the Express backend via /api/*
+//  Vite proxies /api/* → localhost:3001
+// =============================================================
 
-const delay = (ms = 300) => new Promise(resolve => setTimeout(resolve, ms))
+async function apiFetch(path, options = {}) {
+  const res = await fetch(path, {
+    headers: { 'Content-Type': 'application/json', ...options.headers },
+    ...options,
+  })
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`)
+  return data
+}
 
+// --- DESTINATIONS ---
 export const destinationService = {
   getAll: async (filters = {}) => {
-    await delay()
-    let result = [...destinations]
-    if (filters.search) {
-      const q = filters.search.toLowerCase()
-      result = result.filter(d => d.name.toLowerCase().includes(q) || d.district.toLowerCase().includes(q))
-    }
-    if (filters.season) {
-      result = result.filter(d => d.best_season.toLowerCase().includes(filters.season.toLowerCase()))
-    }
-    if (filters.district) {
-      result = result.filter(d => d.district === filters.district)
-    }
-    return result
+    const params = new URLSearchParams()
+    if (filters.search) params.set('search', filters.search)
+    if (filters.district) params.set('district', filters.district)
+    if (filters.season) params.set('season', filters.season)
+    const query = params.toString() ? `?${params}` : ''
+    return apiFetch(`/api/destinations${query}`)
   },
 
   getById: async (id) => {
-    await delay()
-    const dest = destinations.find(d => d.destination_id === Number(id))
-    if (!dest) throw new Error('Destination not found')
-    return {
-      ...dest,
-      attractions: attractions[id] || [],
-      accommodations: accommodations[id] || [],
-      restaurants: restaurants[id] || [],
-      healthcare: healthcare[id] || [],
-      wildlife: wildlife[id] || [],
-      festivals: festivals.filter(f => f.destination_id === Number(id)),
-      sightseeing: sightseeing[id] || [],
-    }
-  },
-
-  create: async (data) => {
-    await delay()
-    return { ...data, destination_id: Date.now() }
-  },
-
-  update: async (id, data) => {
-    await delay()
-    return { ...data, destination_id: id }
-  },
-
-  delete: async (id) => {
-    await delay()
-    return { success: true }
+    return apiFetch(`/api/destinations/${id}`)
   },
 }
 
+// --- PACKAGES ---
 export const packageService = {
   getAll: async (filters = {}) => {
-    await delay()
-    let result = [...tourPackages]
-    if (filters.minPrice !== undefined) result = result.filter(p => p.price >= filters.minPrice)
-    if (filters.maxPrice !== undefined) result = result.filter(p => p.price <= filters.maxPrice)
-    if (filters.minDays !== undefined) result = result.filter(p => p.duration_days >= filters.minDays)
-    if (filters.maxDays !== undefined) result = result.filter(p => p.duration_days <= filters.maxDays)
-    if (filters.destinationId) result = result.filter(p => p.destination_id === Number(filters.destinationId))
-    return result
+    const params = new URLSearchParams()
+    if (filters.minPrice !== undefined) params.set('minPrice', filters.minPrice)
+    if (filters.maxPrice !== undefined) params.set('maxPrice', filters.maxPrice)
+    if (filters.minDays !== undefined) params.set('minDays', filters.minDays)
+    if (filters.maxDays !== undefined) params.set('maxDays', filters.maxDays)
+    if (filters.destinationId) params.set('destinationId', filters.destinationId)
+    if (filters.search) params.set('search', filters.search)
+    const query = params.toString() ? `?${params}` : ''
+    return apiFetch(`/api/packages${query}`)
   },
 
   getById: async (id) => {
-    await delay()
-    const pkg = tourPackages.find(p => p.package_id === Number(id))
-    if (!pkg) throw new Error('Package not found')
-    const dest = destinations.find(d => d.destination_id === pkg.destination_id)
-    return { ...pkg, destination: dest }
-  },
-
-  create: async (data) => {
-    await delay()
-    return { ...data, package_id: Date.now() }
+    return apiFetch(`/api/packages/${id}`)
   },
 }
 
+// --- BOOKINGS ---
 export const bookingService = {
-  getAll: async (userId) => {
-    await delay()
-    return bookings.filter(b => b.user_id === userId)
+  getByUser: async (userId) => {
+    return apiFetch(`/api/bookings/user/${userId}`)
   },
 
   create: async (data) => {
-    await delay()
-    const pkg = tourPackages.find(p => p.package_id === Number(data.package_id))
-    const dest = destinations.find(d => d.destination_id === pkg?.destination_id)
-    return {
-      ...data,
-      booking_id: Date.now(),
-      booking_date: new Date().toISOString().split('T')[0],
-      total_price: (pkg?.price || 0) * data.number_of_people,
-      status: 'confirmed',
-      package_name: pkg?.name || '',
-      destination: dest?.name || '',
-    }
+    return apiFetch('/api/bookings', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
   },
 
   cancel: async (bookingId) => {
-    await delay()
-    return { success: true }
+    return apiFetch(`/api/bookings/${bookingId}/cancel`, { method: 'PUT' })
   },
 }
 
+// --- REVIEWS ---
 export const reviewService = {
   getByDestination: async (destinationId) => {
-    await delay()
-    return reviews.filter(r => r.destination_id === Number(destinationId))
+    return apiFetch(`/api/reviews/destination/${destinationId}`)
   },
 
   getByUser: async (userId) => {
-    await delay()
-    return reviews.filter(r => r.user_id === userId)
+    return apiFetch(`/api/reviews/user/${userId}`)
   },
 
   create: async (data) => {
-    await delay()
-    return {
-      ...data,
-      review_id: Date.now(),
-      review_date: new Date().toISOString().split('T')[0],
-    }
+    return apiFetch('/api/reviews', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
   },
 }
 
+// --- AUTH ---
 export const authService = {
   login: async (email, password) => {
-    await delay(600)
-    const user = users.find(u => u.email === email && u.password === password)
-    if (!user) throw new Error('Invalid credentials')
-    const { password: _, ...safeUser } = user
-    return safeUser
-  },
-
-  signup: async (name, email, password) => {
-    await delay(600)
-    if (users.find(u => u.email === email)) throw new Error('Email already in use')
-    const newUser = { user_id: Date.now(), name, email, role: 'user' }
-    return newUser
+    return apiFetch('/api/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    })
   },
 }

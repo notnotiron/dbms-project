@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Search, SlidersHorizontal, MapPin, X } from 'lucide-react'
+import { Search, MapPin, X } from 'lucide-react'
 import { packageService, destinationService } from '../services/api'
 import PackageCard from '../components/cards/PackageCard'
 import DestinationCard from '../components/cards/DestinationCard'
@@ -16,13 +16,13 @@ const DURATION_OPTIONS = [
 
 const PRICE_OPTIONS = [
   { label: 'Any Price', min: 0, max: 999999 },
-  { label: 'Under ₹10,000', min: 0, max: 9999 },
-  { label: '₹10,000–₹20,000', min: 10000, max: 20000 },
-  { label: 'Above ₹20,000', min: 20001, max: 999999 },
+  { label: 'Under ₹5,000', min: 0, max: 4999 },
+  { label: '₹5,000–₹10,000', min: 5000, max: 10000 },
+  { label: 'Above ₹10,000', min: 10001, max: 999999 },
 ]
 
 export default function TripPlansPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams] = useSearchParams()
   const isDestinationsPage = !window.location.pathname.includes('packages')
 
   const [items, setItems] = useState([])
@@ -31,36 +31,38 @@ export default function TripPlansPage() {
   const [durationFilter, setDurationFilter] = useState(0)
   const [priceFilter, setPriceFilter] = useState(0)
   const [districtFilter, setDistrictFilter] = useState('')
-  const [showFilters, setShowFilters] = useState(false)
 
   useEffect(() => {
     const load = async () => {
       setLoading(true)
       try {
         if (isDestinationsPage) {
-          const data = await destinationService.getAll({ search, season: searchParams.get('season') || '' })
+          const data = await destinationService.getAll({
+            search,
+            season: searchParams.get('season') || '',
+            district: districtFilter,
+          })
           setItems(data)
         } else {
-          const selected = PRICE_OPTIONS[priceFilter]
           const dur = DURATION_OPTIONS[durationFilter]
+          const price = PRICE_OPTIONS[priceFilter]
           const data = await packageService.getAll({
-            minPrice: selected.min,
-            maxPrice: selected.max,
+            search,
+            minPrice: price.min,
+            maxPrice: price.max,
             minDays: dur.min,
             maxDays: dur.max,
           })
           setItems(data)
         }
+      } catch {
+        setItems([])
       } finally {
         setLoading(false)
       }
     }
     load()
-  }, [search, priceFilter, durationFilter, districtFilter])
-
-  const filtered = isDestinationsPage && districtFilter
-    ? items.filter(d => d.district === districtFilter)
-    : items
+  }, [search, priceFilter, durationFilter, districtFilter, isDestinationsPage])
 
   const districts = [...new Set(items.map(d => d.district).filter(Boolean))]
 
@@ -72,13 +74,11 @@ export default function TripPlansPage() {
             {isDestinationsPage ? 'Explore Destinations' : 'Tour Packages'}
           </h1>
           <p className="text-gray-500">
-            {isDestinationsPage
-              ? 'Discover the most beautiful corners of Sikkim'
-              : 'Curated packages for every type of explorer'}
+            {isDestinationsPage ? 'Discover the most beautiful corners of Sikkim' : 'Curated packages for every type of explorer'}
           </p>
 
           <div className="mt-6 flex gap-3 flex-wrap">
-            <div className="relative flex-1 min-w-64">
+            <div className="relative flex-1 min-w-60">
               <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -93,28 +93,7 @@ export default function TripPlansPage() {
                 </button>
               )}
             </div>
-            {!isDestinationsPage && (
-              <>
-                <select
-                  value={durationFilter}
-                  onChange={e => setDurationFilter(Number(e.target.value))}
-                  className="input-field w-auto cursor-pointer"
-                >
-                  {DURATION_OPTIONS.map((opt, i) => (
-                    <option key={opt.label} value={i}>{opt.label}</option>
-                  ))}
-                </select>
-                <select
-                  value={priceFilter}
-                  onChange={e => setPriceFilter(Number(e.target.value))}
-                  className="input-field w-auto cursor-pointer"
-                >
-                  {PRICE_OPTIONS.map((opt, i) => (
-                    <option key={opt.label} value={i}>{opt.label}</option>
-                  ))}
-                </select>
-              </>
-            )}
+
             {isDestinationsPage && districts.length > 0 && (
               <select
                 value={districtFilter}
@@ -125,6 +104,25 @@ export default function TripPlansPage() {
                 {districts.map(d => <option key={d} value={d}>{d}</option>)}
               </select>
             )}
+
+            {!isDestinationsPage && (
+              <>
+                <select
+                  value={durationFilter}
+                  onChange={e => setDurationFilter(Number(e.target.value))}
+                  className="input-field w-auto cursor-pointer"
+                >
+                  {DURATION_OPTIONS.map((opt, i) => <option key={opt.label} value={i}>{opt.label}</option>)}
+                </select>
+                <select
+                  value={priceFilter}
+                  onChange={e => setPriceFilter(Number(e.target.value))}
+                  className="input-field w-auto cursor-pointer"
+                >
+                  {PRICE_OPTIONS.map((opt, i) => <option key={opt.label} value={i}>{opt.label}</option>)}
+                </select>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -132,10 +130,10 @@ export default function TripPlansPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {loading ? (
           <PageLoader />
-        ) : filtered.length === 0 ? (
+        ) : items.length === 0 ? (
           <div className="text-center py-16">
             <MapPin className="w-12 h-12 text-gray-200 mx-auto mb-4" />
-            <p className="text-gray-500 text-lg">No results found for your search</p>
+            <p className="text-gray-500 text-lg">No results found</p>
             <button
               onClick={() => { setSearch(''); setDurationFilter(0); setPriceFilter(0); setDistrictFilter('') }}
               className="mt-4 btn-secondary px-5 py-2.5 text-sm"
@@ -146,14 +144,19 @@ export default function TripPlansPage() {
         ) : (
           <>
             <p className="text-sm text-gray-500 mb-6">
-              Showing <span className="font-semibold text-gray-900">{filtered.length}</span> results
+              Showing <span className="font-semibold text-gray-900">{items.length}</span> results
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <motion.div
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              initial="hidden"
+              animate="visible"
+              variants={{ visible: { transition: { staggerChildren: 0.05 } } }}
+            >
               {isDestinationsPage
-                ? filtered.map((dest, i) => <DestinationCard key={dest.destination_id} destination={dest} index={i} />)
-                : filtered.map((pkg, i) => <PackageCard key={pkg.package_id} pkg={pkg} index={i} />)
+                ? items.map((dest, i) => <DestinationCard key={dest.destination_id} destination={dest} index={i} />)
+                : items.map((pkg, i) => <PackageCard key={pkg.package_id} pkg={pkg} index={i} />)
               }
-            </div>
+            </motion.div>
           </>
         )}
       </div>
