@@ -174,7 +174,7 @@ export default function LandingPage() {
       <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-3">Why Tour Sync?</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-3">Why TourSync?</h2>
             <p className="text-gray-500 text-lg">Everything you need for the perfect mountain getaway</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <Mountain className="w-6 h-6 text-primary-400" />
-              <span className="font-bold text-xl text-white">Tour Sync</span>
+              <span className="font-bold text-xl text-white">TourSync</span>
             </div>
             <p className="text-sm leading-relaxed mb-4">
               Your gateway to the breathtaking beauty of Sikkim. Discover pristine mountains, sacred lakes, and ancient monasteries.
@@ -76,7 +76,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 pt-8 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
-          <p>© 2025 Tour Sync. All rights reserved.</p>
+          <p>© 2025 TourSync. All rights reserved.</p>
           <div className="flex gap-4">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-white transition-colors">Terms of Service</a>

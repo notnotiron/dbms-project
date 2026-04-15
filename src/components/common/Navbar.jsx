@@ -48,7 +48,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-2">
             <Mountain className={`w-7 h-7 ${logoColor}`} />
-            <span className={`font-bold text-xl ${logoColor}`}>Tour Sync</span>
+            <span className={`font-bold text-xl ${logoColor}`}>TourSync</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-1">

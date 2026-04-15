@@ -57,7 +57,7 @@ export default function LoginPage() {
         <div className="absolute inset-0 flex flex-col justify-end p-12">
           <div className="flex items-center gap-2 mb-6">
             <Mountain className="w-8 h-8 text-white" />
-            <span className="font-bold text-2xl text-white">Tour Sync</span>
+            <span className="font-bold text-2xl text-white">TourSync</span>
           </div>
           <h2 className="text-4xl font-bold text-white mb-3">Explore the Himalayas</h2>
           <p className="text-white/70 text-lg max-w-md">
@@ -70,7 +70,7 @@ export default function LoginPage() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
           <div className="flex items-center gap-2 mb-8 lg:hidden">
             <Mountain className="w-7 h-7 text-primary-600" />
-            <span className="font-bold text-xl text-primary-600">Tour Sync</span>
+            <span className="font-bold text-xl text-primary-600">TourSync</span>
           </div>
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome back</h1>
