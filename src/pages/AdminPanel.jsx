@@ -129,7 +129,7 @@ export default function AdminPanel() {
               {activeTab === 'overview' && (
                 <div>
                   <h1 className="text-2xl font-bold text-gray-900 mb-2">Dashboard Overview</h1>
-                  <p className="text-gray-500 mb-6">SikkimTrails platform summary</p>
+                  <p className="text-gray-500 mb-6">Tour Sync platform summary</p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                     <StatCard icon={MapPin} label="Destinations" value={localDestinations.length} change="+2 this month" color="blue" />
                     <StatCard icon={Package} label="Packages" value={localPackages.length} color="purple" />

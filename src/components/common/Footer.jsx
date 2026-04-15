@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <Mountain className="w-6 h-6 text-primary-400" />
-              <span className="font-bold text-xl text-white">SikkimTrails</span>
+              <span className="font-bold text-xl text-white">Tour Sync</span>
             </div>
             <p className="text-sm leading-relaxed mb-4">
               Your gateway to the breathtaking beauty of Sikkim. Discover pristine mountains, sacred lakes, and ancient monasteries.
@@ -69,14 +69,14 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-primary-400 flex-shrink-0" />
-                <span>hello@sikkimtrails.in</span>
+                <span>hello@toursync.in</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 pt-8 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
-          <p>© 2025 SikkimTrails. All rights reserved.</p>
+          <p>© 2025 Tour Sync. All rights reserved.</p>
           <div className="flex gap-4">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-white transition-colors">Terms of Service</a>

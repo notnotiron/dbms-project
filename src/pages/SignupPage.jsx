@@ -86,14 +86,14 @@ export default function SignupPage() {
         <div className="absolute inset-0 flex flex-col justify-end p-12">
           <div className="flex items-center gap-2 mb-6">
             <Mountain className="w-8 h-8 text-white" />
-            <span className="font-bold text-2xl text-white">SikkimTrails</span>
+            <span className="font-bold text-2xl text-white">Tour Sync</span>
           </div>
           <h2 className="text-4xl font-bold text-white mb-3">
             Start Your Journey
           </h2>
           <p className="text-white/70 text-lg max-w-md">
             Join thousands of adventurers who've discovered Sikkim's
-            breathtaking beauty through SikkimTrails.
+            breathtaking beauty through Tour Sync.
           </p>
         </div>
       </div>
@@ -109,7 +109,7 @@ export default function SignupPage() {
               Create account
             </h1>
             <p className="text-gray-500">
-              Join SikkimTrails and explore the Himalayas
+              Join Tour Sync and explore the Himalayas
             </p>
           </div>
 
