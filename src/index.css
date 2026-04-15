@@ -3,8 +3,14 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    min-width: 360px;
+  }
   body {
     @apply bg-gray-50 text-gray-900 font-sans;
+    min-width: 360px;
+    width: 100%;
+    overflow-x: hidden;
   }
 }
 

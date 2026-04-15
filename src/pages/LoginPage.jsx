@@ -28,23 +28,6 @@ export default function LoginPage() {
     }
   }
 
-  const demoLogin = async (role) => {
-    const creds = role === 'admin'
-      ? { email: 'admin@sikkimtrails.com', password: 'admin123' }
-      : { email: 'demo@sikkimtrails.com', password: 'demo123' }
-    setLoading(true)
-    setError('')
-    try {
-      const data = await authService.login(creds.email, creds.password)
-      login(data.user)
-      navigate(data.user.role === 'admin' ? '/admin' : '/dashboard')
-    } catch {
-      setError('Demo account not found. Please sign up first.')
-    } finally {
-      setLoading(false)
-    }
-  }
-
   return (
     <div className="min-h-screen flex">
       <div className="hidden lg:flex flex-1 relative overflow-hidden">
@@ -117,17 +100,6 @@ export default function LoginPage() {
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
-
-          <div className="mt-6">
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-gray-200" /></div>
-              <div className="relative flex justify-center text-xs text-gray-400 bg-white px-2">Or try a demo</div>
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <button onClick={() => demoLogin('user')} disabled={loading} className="btn-secondary py-2.5 text-sm disabled:opacity-60">Demo User</button>
-              <button onClick={() => demoLogin('admin')} disabled={loading} className="btn-secondary py-2.5 text-sm disabled:opacity-60">Demo Admin</button>
-            </div>
-          </div>
 
           <p className="mt-6 text-center text-sm text-gray-500">
             Don't have an account?{' '}
