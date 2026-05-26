@@ -1,0 +1,113 @@
+-- =========================================
+-- SIKKIM TOURISM DATABASE FULL DATA SCRIPT
+-- =========================================
+
+-- STEP 1: CLEAR OLD DATA
+TRUNCATE TABLE 
+  review,
+  booking,
+  tour_package,
+  healthcare,
+  accommodation,
+  attraction,
+  destination
+RESTART IDENTITY CASCADE;
+
+-- =========================================
+-- STEP 2: DESTINATIONS
+-- =========================================
+INSERT INTO destination (name, district, description, best_season) VALUES
+('Gangtok','East Sikkim','Capital city with MG Marg, Tsomgo Lake and Nathula Pass','March-June'),
+('Namchi','South Sikkim','Famous for Char Dham and Samdruptse statue','October-April'),
+('Ravangla','South Sikkim','Known for Buddha Park and scenic Himalayan views','March-June'),
+('Pelling','West Sikkim','Mountain town with Kanchenjunga views','October-May'),
+('Yuksom','West Sikkim','Historic first capital and trekking base','March-May'),
+('North Sikkim','North Sikkim','High altitude region including Lachen, Lachung and Yumthang','April-June'),
+('Zuluk','East Sikkim','Old Silk Route village with zig-zag roads','August-November'),
+('Singtam','East Sikkim','Transit town connecting Gangtok and South Sikkim','October-May');
+
+-- =========================================
+-- STEP 3: ATTRACTIONS
+-- =========================================
+INSERT INTO attraction (destination_id, name, type, entry_fee, description) VALUES
+(1,'MG Marg','Market',0,'Main pedestrian street'),
+(1,'Tsomgo Lake','Lake',50,'High altitude glacial lake'),
+(1,'Nathula Pass','Mountain Pass',200,'Indo-China border pass'),
+
+(2,'Char Dham','Temple Complex',100,'Replica of Indian pilgrimage sites'),
+(2,'Samdruptse Statue','Statue',50,'Large statue of Guru Padmasambhava'),
+
+(3,'Buddha Park','Park',50,'Peaceful park with Buddha statue'),
+
+(4,'Pemayangtse Monastery','Monastery',20,'Ancient monastery'),
+(4,'Rabdentse Ruins','Historical Site',30,'Old capital ruins'),
+(4,'Sky Walk','Viewpoint',50,'Glass skywalk'),
+
+(5,'Dubdi Monastery','Monastery',20,'Oldest monastery in Sikkim'),
+
+(6,'Yumthang Valley','Valley',100,'Valley of flowers'),
+(6,'Gurudongmar Lake','Lake',0,'Sacred high altitude lake'),
+(6,'Zero Point','High Altitude',150,'Snow-covered area'),
+
+(7,'Thambi View Point','Viewpoint',0,'Sunrise point'),
+(7,'Zig Zag Road','Scenic Route',0,'Famous hairpin bends');
+
+-- =========================================
+-- STEP 4: ACCOMMODATION
+-- =========================================
+INSERT INTO accommodation (destination_id, name, type, price_per_night, rating) VALUES
+(1,'The Elgin Nor-Khill','Luxury Hotel',6000,4.6),
+(1,'Hotel Tashi Delek','Hotel',3500,4.2),
+(2,'Namchi Retreat','Hotel',2500,4.0),
+(3,'Ravangla Inn','Hotel',2300,4.1),
+(4,'Norbu Ghang Resort','Resort',4500,4.4),
+(4,'Pelling Residency','Hotel',2800,4.0),
+(5,'Yuksom Residency','Hotel',2000,3.8),
+(6,'Lachen Deezong','Hotel',3200,4.0),
+(6,'Lachung Continental','Hotel',3000,4.1),
+(7,'Silk Route Retreat','Homestay',1800,3.9);
+
+-- =========================================
+-- STEP 5: HEALTHCARE
+-- =========================================
+INSERT INTO healthcare (destination_id, name, type, contact_number) VALUES
+(1,'STNM Hospital','Hospital','03592-202574'),
+(1,'District Hospital Gangtok','Hospital','03592-204455'),
+(2,'Namchi District Hospital','Hospital','03595-263000'),
+(3,'Ravangla PHC','Clinic','NA'),
+(6,'Lachen Health Post','Clinic','NA'),
+(6,'Lachung Health Center','Clinic','NA');
+
+-- =========================================
+-- STEP 6: TOUR PACKAGES
+-- =========================================
+INSERT INTO tour_package (destination_id, name, duration_days, price, description) VALUES
+(1,'Gangtok Sightseeing',2,4500,'City tour and Tsomgo Lake'),
+(1,'Gangtok Deluxe Tour',3,7500,'Includes Nathula Pass'),
+(4,'Pelling Scenic Tour',2,5000,'Monasteries and viewpoints'),
+(6,'North Sikkim Adventure',4,12000,'Lachen, Lachung, Yumthang'),
+(6,'Yumthang Valley Tour',3,9000,'Valley and Zero Point'),
+(2,'Namchi Pilgrimage Tour',2,4000,'Char Dham visit'),
+(7,'Silk Route Tour',3,8500,'Zuluk and viewpoints');
+
+-- =========================================
+-- STEP 7: USERS
+-- =========================================
+INSERT INTO users (name, email, password, role) VALUES
+('Rahul Sharma','rahul@email.com','1234','user'),
+('Ananya Gupta','ananya@email.com','1234','user'),
+('David Miller','david@email.com','1234','user'),
+('Pema Sherpa','pema@email.com','1234','user');
+
+-- =========================================
+-- STEP 8: BOOKINGS
+-- =========================================
+INSERT INTO booking (user_id, package_id, number_of_people, total_price, status) VALUES
+(1,1,2,9000,'Confirmed'),
+(2,4,3,36000,'Confirmed'),
+(3,3,2,10000,'Pending'),
+(4,5,1,9000,'Confirmed');
+
+-- =========================================
+-- END OF SCRIPT
+-- =========================================
