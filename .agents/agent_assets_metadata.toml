@@ -6,3 +6,9 @@ id = "LnybO919DlEssxRuWWjJG"
 uri = "file://DOCUMENTATION.md"
 type = "text"
 title = "SikkimTrails — System Documentation"
+
+[[outputs]]
+id = "cnuq5y7-vCpv9_hiliKFD"
+uri = "file://SikkimTrails_Project_Report.pdf"
+type = "pdf"
+title = "SikkimTrails — DBMS Project Report"
