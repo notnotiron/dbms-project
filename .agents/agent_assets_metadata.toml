@@ -12,3 +12,9 @@ id = "cnuq5y7-vCpv9_hiliKFD"
 uri = "file://SikkimTrails_Project_Report.pdf"
 type = "pdf"
 title = "SikkimTrails — DBMS Project Report (Final)"
+
+[[outputs]]
+id = "mR3Y6vvD1Jx1JW7BrPsS-"
+uri = "file://CLAUDE.md"
+type = "text"
+title = "CLAUDE.md — Project Context File"
