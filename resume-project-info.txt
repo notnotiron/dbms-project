@@ -1,0 +1,131 @@
+PROJECT INFO FOR RESUME
+========================
+
+PROJECT NAME: SikkimTrails – Tourism Management System
+TYPE: Full-Stack Web Application (DBMS Course Project)
+INSTITUTION: National Institute of Technology Sikkim
+DEPARTMENT: Computer Science & Engineering
+YEAR: 2nd Year (2024–25)
+TEAM SIZE: 4 members
+
+TEAM MEMBERS:
+- Ankit Rawat (B240032CS)
+- Pravesh Sharma (B240019AI)
+- Rohit Gurung (B240057CS)
+- Nabhonil Karmakar Roy (B240052CS)
+
+
+TECH STACK:
+-----------
+Frontend   : React 18, Vite, Tailwind CSS, Framer Motion, React Router v7
+Backend    : Node.js, Express.js
+Database   : PostgreSQL (relational, normalized to 3NF)
+DB Driver  : node-postgres (pg) with connection pooling
+Auth       : bcryptjs (password hashing, role-based access)
+Other      : Lucide React (icons), Wikimedia Commons (CC-licensed images)
+
+
+WHAT THE PROJECT DOES:
+----------------------
+A full-stack web application that serves as a unified tourism platform for Sikkim, India.
+Tourists can browse 8 real Sikkim destinations, view detailed info (attractions,
+accommodations, healthcare, tour packages), book tours, write reviews, and manage
+their bookings through a personal dashboard. All data is live from a PostgreSQL database
+— no hardcoded or mocked data anywhere in the system.
+
+
+KEY TECHNICAL ACHIEVEMENTS:
+----------------------------
+1. Designed and implemented a normalized 8-table relational PostgreSQL database schema
+   in Third Normal Form (3NF) — covering destinations, attractions, accommodations,
+   healthcare, tour packages, bookings, reviews, and users.
+
+2. Built 12 RESTful API endpoints in Express.js using parameterized SQL queries
+   (preventing SQL injection), multi-table JOINs, ILIKE-based search/filtering,
+   INSERT, and UPDATE operations.
+
+3. Developed a fully dynamic React SPA where every page — landing page, destination
+   listings, 6-tab destination detail pages, booking flow, user dashboard, review
+   system — fetches real-time data from the API with no static/mocked content.
+
+4. Implemented a complete 3-step booking workflow: package selection → traveller count
+   → confirmation, writing transactional records to the database.
+
+5. Built a review and rating system where authenticated users submit reviews stored
+   in the database and retrieved via JOIN queries with user names.
+
+6. Used bcryptjs for secure password hashing (salt factor 10) so plain-text passwords
+   are never stored in the database.
+
+7. Implemented role-based access control (user vs. admin) stored in the database.
+
+8. Created a developer-updatable image configuration system that decouples visual
+   assets from the database, allowing image updates without any schema changes.
+
+
+DATABASE SCHEMA (8 tables):
+-----------------------------
+users          → user_id, name, email, password (bcrypt hash), role
+destination    → destination_id, name, district, description, best_season
+attraction     → attraction_id, destination_id (FK), name, type, entry_fee
+accommodation  → accommodation_id, destination_id (FK), name, type, price_per_night, rating
+healthcare     → healthcare_id, destination_id (FK), name, type, contact_number
+tour_package   → package_id, destination_id (FK), name, duration_days, price, description
+booking        → booking_id, user_id (FK), package_id (FK), booking_date, number_of_people, total_price, status
+review         → review_id, user_id (FK), destination_id (FK), rating, comment, review_date
+
+
+API ENDPOINTS (12 total):
+--------------------------
+POST /api/login                    → Authentication
+POST /api/signup                   → User registration
+GET  /api/destinations             → List with search/district/season filters
+GET  /api/destinations/:id         → Full detail (5 SQL queries joined into 1 response)
+GET  /api/packages                 → List with price/duration/search filters
+GET  /api/packages/:id             → Single package with destination info
+POST /api/bookings                 → Create booking (INSERT)
+GET  /api/bookings/user/:userId    → User's bookings (JOIN across 3 tables)
+PUT  /api/bookings/:id/cancel      → Cancel booking (UPDATE status)
+GET  /api/reviews/destination/:id  → Reviews with user names (JOIN)
+GET  /api/reviews/user/:userId     → User's reviews with destination names
+POST /api/reviews                  → Submit review (INSERT)
+
+
+RESUME BULLET POINTS (ready to use):
+--------------------------------------
+• Built a full-stack Tourism Management System for Sikkim using React, Express.js, and
+  PostgreSQL, featuring destination discovery, tour booking, and a review system — all
+  powered by live database data with no hardcoded content.
+
+• Designed a normalized 8-table relational PostgreSQL schema (3NF) with foreign key
+  constraints and developed 12 RESTful API endpoints using parameterized SQL queries
+  including multi-table JOINs, ILIKE search, INSERT, and UPDATE operations.
+
+• Implemented a 3-step guided booking workflow with transactional database writes,
+  a user authentication system with bcrypt password hashing, and role-based access
+  control (user/admin) stored in the database.
+
+• Developed a dynamic React SPA (Vite) with 8 pages — including a 6-tab destination
+  detail page, user dashboard, and review system — all fetching real-time data from
+  a REST API with no mocked or static content.
+
+
+CONCEPTS DEMONSTRATED:
+-----------------------
+- Entity-Relationship (ER) modelling
+- Relational database normalization (1NF, 2NF, 3NF)
+- SQL: CREATE TABLE, INSERT, SELECT with JOINs, WHERE with ILIKE, UPDATE
+- Parameterized queries (SQL injection prevention)
+- RESTful API design (HTTP methods → CRUD operations)
+- Connection pooling (pg.Pool)
+- Password security (bcrypt hashing)
+- React hooks (useState, useEffect, useContext)
+- React Context API for global auth state
+- Client-side routing (React Router v7)
+- Vite proxy for frontend-backend separation
+- Three-tier client-server architecture
+
+
+LIVE DEMO / SOURCE:
+--------------------
+Hosted on Replit. Source code available on request.

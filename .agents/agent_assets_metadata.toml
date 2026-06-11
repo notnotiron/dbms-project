@@ -18,3 +18,9 @@ id = "mR3Y6vvD1Jx1JW7BrPsS-"
 uri = "file://CLAUDE.md"
 type = "text"
 title = "CLAUDE.md — Project Context File"
+
+[[outputs]]
+id = "HP9f18K77xdz_TVcsnglF"
+uri = "file://resume-project-info.txt"
+type = "text"
+title = "Resume Project Info — SikkimTrails"
