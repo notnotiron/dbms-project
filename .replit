@@ -40,12 +40,12 @@ args = "Start Backend"
 name = "Setup Tourism Database"
 author = "agent"
 
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "node setup-database.js"
-
 [workflows.workflow.metadata]
 outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node index.js"
 
 [[workflows.workflow]]
 name = "Start application"

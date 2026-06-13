@@ -1,6 +1,12 @@
 import express from "express";
 import pkg from "pg";
 import cors from "cors";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
+import { existsSync } from "fs";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 const { Pool } = pkg;
 const app = express();
@@ -283,7 +289,17 @@ app.post("/api/reviews", async (req, res) => {
 
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 
-const PORT = 3001;
+// ─── SERVE FRONTEND (production build) ───────────────────────
+
+const distPath = join(__dirname, "dist");
+if (existsSync(distPath)) {
+  app.use(express.static(distPath));
+  app.get("*", (_req, res) => {
+    res.sendFile(join(distPath, "index.html"));
+  });
+}
+
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Express API running on port ${PORT}`);
 });
